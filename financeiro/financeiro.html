@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financeiro FreeFlex</title>
+<link rel="stylesheet" href="financeiro.css">
+</head>
+<body>
+<header class="topo">
+  <h1>💚 Financeiro FreeFlex</h1>
+  <div class="acoes">
+    <button id="btnExportar" type="button">Exportar JSON</button>
+    <button id="btnExportarCsv" type="button">Exportar CSV</button>
+    <button id="btnImportar" type="button">Importar JSON</button>
+    <input id="arquivoImportar" type="file" accept="application/json" hidden>
+    <button id="btnLimpar" type="button" class="perigo">Limpar tudo</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card resumo">
+    <h2>Resumo do ano <span id="anoResumo"></span></h2>
+    <div class="cards">
+      <div class="mini"><span>Receita realizada</span><strong id="rReceita">R$ 0,00</strong></div>
+      <div class="mini"><span>Despesas realizadas</span><strong id="rDespesa">R$ 0,00</strong></div>
+      <div class="mini"><span>Resultado</span><strong id="rResultado">R$ 0,00</strong></div>
+      <div class="mini"><span>Saldo em contas</span><strong id="rSaldo">R$ 0,00</strong></div>
+    </div>
+    <div class="barras">
+      <div class="barra"><label>Orçamento previsto</label><div class="trilho"><div id="barOrc" class="preenche orc"></div></div><small id="txtOrc"></small></div>
+      <div class="barra"><label>Realizado</label><div class="trilho"><div id="barReal" class="preenche real"></div></div><small id="txtReal"></small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Receita x Despesa por mês</h2>
+    <canvas id="graficoMeses"></canvas>
+  </section>
+  <section class="card">
+    <h2>Despesas por categoria</h2>
+    <canvas id="graficoCategorias"></canvas>
+  </section>
+  <section class="card">
+    <h2>Evolução do saldo mensal</h2>
+    <canvas id="graficoSaldo"></canvas>
+  </section>
+
+  <!-- CONTAS BANCÁRIAS -->
+  <section class="card">
+    <h2>Contas bancárias / caixa</h2>
+    <form id="formContaBancaria" class="linha">
+      <input type="hidden" id="cbId">
+      <input id="cbNome" type="text" placeholder="Nome (ex.: Banco Inter)" required>
+      <select id="cbTipo">
+        <option value="banco">Banco</option>
+        <option value="caixa">Caixa</option>
+      </select>
+      <input id="cbSaldo" type="text" inputmode="decimal" placeholder="Saldo inicial (R$)" required>
+      <button type="submit" id="cbSalvar">Salvar conta</button>
+      <button type="button" id="cbCancelar" class="sec" hidden>Cancelar</button>
+    </form>
+    <div class="tabela-wrap">
+      <table id="tabelaContasBancarias">
+        <thead><tr><th>Conta</th><th>Tipo</th><th>Saldo inicial</th><th>Saldo atual</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ORÇAMENTO -->
+  <section class="card">
+    <h2>Orçamento anual</h2>
+    <form id="formOrcamento" class="linha">
+      <select id="orcCategoria" required></select>
+      <input id="orcValor" type="text" inputmode="decimal" placeholder="Valor previsto (R$)" required>
+      <button type="submit">Salvar orçamento</button>
+    </form>
+    <div class="tabela-wrap">
+      <table id="tabelaOrcamento">
+        <thead><tr><th>Categoria</th><th>Previsto</th><th>Realizado</th><th>%</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LANÇAMENTOS -->
+  <section class="card">
+    <h2>Lançamentos</h2>
+    <form id="formLancamento" class="linha">
+      <input type="hidden" id="lanId">
+      <select id="lanTipo" required>
+        <option value="receita">Receita (entrada)</option>
+        <option value="despesa">Despesa (saída)</option>
+      </select>
+      <select id="lanCategoria" required></select>
+      <input id="lanDescricao" type="text" placeholder="Descrição" required>
+      <input id="lanValor" type="text" inputmode="decimal" placeholder="Valor (R$)" required>
+      <input id="lanData" type="date" required>
+      <select id="lanStatus">
+        <option value="realizado">Realizado</option>
+        <option value="previsto">Previsto</option>
+      </select>
+      <select id="lanConta"><option value="">Sem conta</option></select>
+      <button type="submit" id="lanSalvar">Adicionar</button>
+      <button type="button" id="lanCancelar" class="sec" hidden>Cancelar edição</button>
+    </form>
+
+    <div class="filtros">
+      <label>Mês <select id="filtroMes"></select></label>
+      <label>Tipo
+        <select id="filtroTipo">
+          <option value="">Todos</option>
+          <option value="receita">Receitas</option>
+          <option value="despesa">Despesas</option>
+        </select>
+      </label>
+      <label>De <input id="filtroDe" type="date"></label>
+      <label>Até <input id="filtroAte" type="date"></label>
+      <label>Buscar <input id="filtroBusca" type="text" placeholder="descrição ou categoria"></label>
+    </div>
+
+    <div class="tabela-wrap">
+      <table id="tabelaLancamentos">
+        <thead>
+          <tr>
+            <th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th>
+            <th>Conta</th><th>Valor</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONTAS -->
+  <section class="card">
+    <h2>Contas a pagar e a receber</h2>
+    <form id="formConta" class="linha">
+      <input type="hidden" id="contaId">
+      <select id="contaTipo" required>
+        <option value="receber">A receber</option>
+        <option value="pagar">A pagar</option>
+      </select>
+      <select id="contaCategoria" required></select>
+      <input id="contaDescricao" type="text" placeholder="Descrição" required>
+      <input id="contaValor" type="text" inputmode="decimal" placeholder="Valor (R$)" required>
+      <input id="contaVencimento" type="date" required>
+      <select id="contaContaBancaria"><option value="">Sem conta</option></select>
+      <button type="submit" id="contaSalvar">Adicionar conta</button>
+      <button type="button" id="contaCancelar" class="sec" hidden>Cancelar edição</button>
+    </form>
+
+    <div class="tabela-wrap">
+      <table id="tabelaContas">
+        <thead>
+          <tr><th>Vencimento</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th>Conta</th><th>Valor</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DRE -->
+  <section class="card">
+    <h2>DRE estruturado</h2>
+    <div class="filtros">
+      <label>Mês <select id="dreMes"></select></label>
+    </div>
+    <div class="tabela-wrap">
+      <table id="tabelaDre">
+        <thead><tr><th>Linha</th><th>Valor</th><th>% da receita</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="card">
+    <h2>Fechamento mensal</h2>
+    <div class="filtros">
+      <label>Mês <select id="fechMes"></select></label>
+      <button id="btnFechar" type="button">Fechar mês</button>
+      <button id="btnReabrir" type="button">Reabrir mês</button>
+    </div>
+    <div id="fechResumo" class="fech-resumo"></div>
+    <div class="tabela-wrap">
+      <table id="tabelaFechamentos">
+        <thead><tr><th>Mês</th><th>Receita</th><th>Despesa</th><th>Resultado</th><th>Fechado em</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FLUXO -->
+  <section class="card">
+    <h2>Fluxo de caixa projetado (ano)</h2>
+    <div class="tabela-wrap">
+      <table id="tabelaFluxo">
+        <thead>
+          <tr>
+            <th>Mês</th><th>A receber</th><th>A pagar</th>
+            <th>Realizado (rec.)</th><th>Realizado (desp.)</th><th>Saldo projetado</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="financeiro.js"></script>
+</body>
+</html>
