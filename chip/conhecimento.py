@@ -10,10 +10,10 @@ A resposta pode ser:
   - "@COMPLETO" (junta os tópicos de logística).
 """
 
-SAUDACAO = "Eu sou o Chip, sua assistente virtual da FreeFlex, como posso te ajudar"
+SAUDACAO = "Eu sou o Chip, sua assistente virtual da FreeFlex, como posso te ajudar?"
 
 APRESENTACAO = {
-    "geral": """Olá! Eu sou o **Chip**, sua assistente virtual da FreeFlex e posso te ajudar em:
+    "geral": """Olá! Eu sou a **Chip**, sua assistente virtual da FreeFlex e posso te ajudar em:
 
 Eu sei explicar **logística e supply chain** e **como a FreeFlex funciona**.
 
@@ -24,7 +24,7 @@ Tente perguntar, por exemplo:
 
 Se você me contar se é **prestador** ou **empresa**, eu me especializo para te ajudar ainda melhor 💚""",
 
-    "prestador": """Olá! Eu sou o **Chip**, sua assistente virtual da FreeFlex, no modo **prestador**. Estou aqui para te ajudar em tudo o que você precisa para trabalhar por aqui 💚
+    "prestador": """Olá! Eu sou a **Chip**, sua assistente virtual da FreeFlex, no modo **prestador**. Estou aqui para te ajudar em tudo o que você precisa para trabalhar por aqui 💚
 
 Eu sei explicar **como a FreeFlex funciona** para quem presta serviços e também **logística e supply chain**.
 
@@ -34,7 +34,7 @@ Tente perguntar, por exemplo:
 - "Como faço o check-in e o check-out?"
 - "Qual a diferença entre 3PL e 4PL?\"""",
 
-    "empresa": """Olá! Eu sou o **Chip**, sua assistente virtual da FreeFlex, no modo **empresa**. Estou aqui para te ajudar a contratar e acompanhar os serviços com tranquilidade 💚
+    "empresa": """Olá! Eu sou a **Chip**, sua assistente virtual da FreeFlex, no modo **empresa**. Estou aqui para te ajudar a contratar e acompanhar os serviços com tranquilidade 💚
 
 Eu sei explicar **como a FreeFlex funciona** para quem contrata e também **logística e supply chain**.
 
@@ -63,54 +63,47 @@ FECHAMENTOS = [
     "Estou por aqui se você quiser saber mais! 💚",
 ]
 
-_MENU_LOGISTICA = """**Logística**
-- Os 7 Certos da logística
-- A diferença entre 3PL e 4PL
-- Logística x Supply Chain, tipos de logística, estoque, armazém, pedidos e modais
-- Tecnologias da Logística 4.0"""
+_MENU_LOGISTICA = ""
 
 MENU = {
     "geral": """### O que eu sei explicar
 
 **FreeFlex**
-- O que é a FreeFlex
-- Como fazer o cadastro e como funcionam os documentos
-- Pagamentos, horários e check-in
-- Quais serviços dá para contratar
-- Se preciso instalar alguma coisa
+- O que é a FreeFlex?
+- Como fazer o cadastro e como funcionam os documentos?
+- Pagamentos, horários e check-in!
+- Quais serviços dá para contratar?
+- Se preciso instalar alguma coisa?
 
-""" + _MENU_LOGISTICA + """
-
-Para uma explicação completa de logística, escreva **"logística completa"**.""",
+""" + _MENU_LOGISTICA + """ 
+""",
 
     "prestador": """### O que eu sei explicar para você, prestador
 
 **FreeFlex**
-- O que é a FreeFlex e como fazer o cadastro
-- Como funcionam os documentos e como você é verificado
-- Como funcionam os pagamentos e os horários
-- Como fazer o check-in e o check-out
-- E se você precisar faltar
-- Se precisa instalar o app
+- O que é a FreeFlex e como fazer o cadastro?
+- Como funcionam os documentos e como você é verificado?
+- Como funcionam os pagamentos e os horários?
+- Como fazer o check-in e o check-out?
+- E se você precisar faltar?
+- Se precisa instalar o app?
 
 """ + _MENU_LOGISTICA + """
-
-Para uma explicação completa de logística, escreva **"logística completa"**.""",
+""",
 
     "empresa": """### O que eu sei explicar para você, empresa
 
 **FreeFlex**
-- O que é a FreeFlex e como fazer o cadastro
-- Quais serviços você pode contratar
-- Como os prestadores são verificados
-- Como saber que o prestador chegou no local
-- Como funcionam os horários e os pagamentos
-- E se o prestador não aparecer
-- Se precisa instalar alguma coisa
+- O que é a FreeFlex e como fazer o cadastro?
+- Quais serviços você pode contratar?
+- Como os prestadores são verificados?
+- Como saber que o prestador chegou no local?
+- Como funcionam os horários e os pagamentos?
+- E se o prestador não aparecer?
+- Se precisa instalar alguma coisa?
 
 """ + _MENU_LOGISTICA + """
-
-Para uma explicação completa de logística, escreva **"logística completa"**.""",
+""",
 }
 
 _STATUS_DOCUMENTOS = """**Status dos documentos**
@@ -158,18 +151,17 @@ TOPICOS = [
 {
 "id": "menu",
 "titulo": "O que eu sei",
-"palavras": ["ajuda", "menu", "o que voce faz", "o que voce sabe", "o que voce pode", "no que voce pode",
-             "topicos", "assuntos", "como voce pode me ajudar", "pode me ajudar", "me ajuda",
+"palavras": ["menu", "o que voce faz", "o que voce sabe", "o que voce pode", "no que voce pode",
+             "topicos", "assuntos", "como voce pode me ajudar",
              "o que voce pode fazer", "quais assuntos voce sabe"],
 "resposta": MENU,
 },
 {
 "id": "crise",
 "titulo": "Apoio emocional urgente",
-"palavras": ["quero morrer", "vou me matar", "me matar", "suicidio", "nao quero mais viver",
-             "quero acabar com tudo", "nao aguento mais viver", "tirar minha vida", "tirar a propria vida",
-             "quero sumir", "acabar com a minha vida", "me machucar", "nao aguento mais",
-             "estou pensando em me matar", "quero desaparecer"],
+"palavras": ["quero sumir", "acabar com a minha vida", "quero me machucar", "vou me machucar",
+             "quero me matar", "vou me matar", "quero morrer", "nao quero mais viver",
+             "suicidio", "me suicidar", "tirar minha vida", "tirar a minha vida"],
 "resposta": """Sinto muito que você esteja passando por isso. Você não está sozinho(a), e eu me importo com você 💚
 
 Se você está pensando em se machucar ou em tirar a própria vida, por favor, procure ajuda agora: ligue para o **CVV no 188** (Centro de Valorização da Vida, gratuito e com atendimento 24 horas). Se estiver em perigo imediato, ligue para o **SAMU no 192**. Conversar com alguém de confiança também pode ajudar muito.
@@ -318,12 +310,11 @@ Se um dos sete falha, a experiência inteira do cliente falha.""",
 },
 {
 "id": "logistica_scm",
-"titulo": "Logística x Supply Chain",
-"palavras": ["supply chain", "scm", "cadeia de suprimentos", "diferenca entre logistica", "logistica x",
-             "logistica e supply", "qual a diferenca entre logistica e supply chain",
-             "pode me explicar logistica e supply chain", "logistica e cadeia de suprimentos",
-             "me explica a diferenca entre logistica e scm", "o que e supply chain",
-             "o que e scm", "me fala sobre supply chain"],
+"titulo": "Logística",
+"palavras": ["logistica", "scm", "cadeia de suprimentos", "diferenca entre logistica", "logistica x",
+             "pode me explicar logistica", "logistica e cadeia de suprimentos",
+             "me explica a diferenca entre logistica e scm",
+             "o que e scm", "me fala sobre logistica"],
 "resposta": """### Logística x Supply Chain (SCM)
 
 | Aspecto | Logística | Supply Chain Management (SCM) |
@@ -483,7 +474,7 @@ Se um dos sete falha, a experiência inteira do cliente falha.""",
 {
 "id": "tecnologia",
 "titulo": "Tecnologias da Logística 4.0",
-"palavras": ["logistica 4.0", "logistica 4 0", "erp", "wms", "tms", "rfid", "iot", "ia",
+"palavras": ["logistica 4.0", "logistica 4 0", "erp", "wms", "tms", "rfid", "iot",
              "inteligencia artificial", "tecnologia", "tecnologias", "internet das coisas", "automacao",
              "industria 4.0", "o que e erp", "o que e wms", "o que e tms", "o que e rfid",
              "me explica erp wms e tms", "pode me falar sobre logistica 4.0"],
@@ -881,11 +872,9 @@ Quer saber mais sobre os **prestadores verificados**, os **horários** ou os **p
 
 FALLBACK = """Poxa, essa eu ainda não sei responder 🥺 Mas não quero te deixar sem ajuda!
 
-Eu sei explicar **logística e supply chain** e **como a FreeFlex funciona**, e também adoro um bate-papo.
+Eu sei explicar **como a FreeFlex funciona** e também adoro um bate-papo.
 
 Tente perguntar, por exemplo:
-- "Quais são os 7 Certos da logística?"
-- "Qual a diferença entre 3PL e 4PL?"
 - "Como funcionam os documentos na FreeFlex?"
 
 Se for algo da sua conta, o suporte da FreeFlex consegue te ajudar."""

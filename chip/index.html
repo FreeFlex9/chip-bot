@@ -203,9 +203,9 @@ const PERFIS = {
 };
 
 const APRESENTACAO = {
-  geral: 'Olá! Eu sou o **Chip**, sua assistente virtual da FreeFlex e posso te ajudar em:\n\nEu sei explicar **logística e supply chain** e **como a FreeFlex funciona**.\n\nTente perguntar, por exemplo:\n- "Quais são os 7 Certos da logística?"\n- "Qual a diferença entre 3PL e 4PL?"\n- "Como funcionam os documentos na FreeFlex?"\n\nSe você me contar se é **prestador** ou **empresa**, eu me especializo para te ajudar ainda melhor 💚',
-  prestador: 'Olá! Eu sou o **Chip**, sua assistente virtual da FreeFlex, no modo **prestador**. Estou aqui para te ajudar em tudo o que você precisa para trabalhar por aqui 💚\n\nEu sei explicar **como a FreeFlex funciona** para quem presta serviços e também **logística e supply chain**.\n\nTente perguntar, por exemplo:\n- "Como funcionam os documentos na FreeFlex?"\n- "Como funcionam os pagamentos?"\n- "Como faço o check-in e o check-out?"\n- "Qual a diferença entre 3PL e 4PL?"',
-  empresa: 'Olá! Eu sou o **Chip**, sua assistente virtual da FreeFlex, no modo **empresa**. Estou aqui para te ajudar a contratar e acompanhar os serviços com tranquilidade 💚\n\nEu sei explicar **como a FreeFlex funciona** para quem contrata e também **logística e supply chain**.\n\nTente perguntar, por exemplo:\n- "Como os prestadores são verificados?"\n- "Como sei que o prestador chegou no local?"\n- "E se o prestador não aparecer?"\n- "Quais são os 7 Certos da logística?"',
+  geral: 'Olá! Eu sou a **Chip**, sua assistente virtual da FreeFlex 💚\n\nEu sei tudo sobre **como a FreeFlex funciona**.\n\nTente perguntar, por exemplo:\n- "O que é a FreeFlex?"\n- "Como funcionam os documentos na FreeFlex?"\n\nSe você me contar se é **prestador** ou **empresa**, eu me especializo para te ajudar ainda melhor 💚',
+  prestador: 'Olá! Eu sou a **Chip**, sua assistente virtual da FreeFlex, no modo **prestador**. Estou aqui para te ajudar em tudo o que você precisa para trabalhar por aqui 💚!\n\nTente perguntar, por exemplo:\n- "Como funcionam os documentos na FreeFlex?"\n- "Como funcionam os pagamentos?"\n- "Como faço o check-in e o check-out?"',
+  empresa: 'Olá! Eu sou a **Chip**, sua assistente virtual da FreeFlex, no modo **empresa**. Estou aqui para te ajudar a contratar e acompanhar os serviços com tranquilidade 💚\n\nTente perguntar, por exemplo:\n- "Como os prestadores são verificados?"\n- "Como sei que o prestador chegou no local?"\n- "E se o prestador não aparecer?"',
 };
 
 const ICONES = {
@@ -302,6 +302,22 @@ let vozLigada = true;          // o Chip fala por padrão
 let vozSelecionada = null;     // voz escolhida (pt-BR)
 let vozesCarregadas = false;
 
+// Se quiser escolher uma voz específica, escreva parte do nome aqui. Exemplo: 'Francisca' ou 'Thalita'.
+// Deixe vazio ('') para o Chip escolher a melhor sozinho.
+const VOZ_PREFERIDA = '';
+
+function pontuarVoz(v) {
+  let p = 0;
+  if (/pt[-_]BR/i.test(v.lang)) p += 100;
+  else if (/^pt/i.test(v.lang)) p += 50;
+  if (/natural|neural/i.test(v.name)) p += 40;   // vozes de alta qualidade do Edge
+  if (/online/i.test(v.name)) p += 20;
+  if (/google/i.test(v.name)) p += 15;
+  if (/francisca|thalita|vitoria|luciana|helena|yara|camila/i.test(v.name)) p += 10;  // vozes femininas
+  if (/antonio|daniel|felipe|ricardo|\bmale\b/i.test(v.name)) p -= 30;                // vozes masculinas
+  return p;
+}
+
 function carregarVozes() {
   if (!('speechSynthesis' in window)) {
     vozBtn.disabled = true;
@@ -311,12 +327,13 @@ function carregarVozes() {
   const vozes = speechSynthesis.getVoices();
   if (!vozes.length) return;
   vozesCarregadas = true;
-  // Preferência: pt-BR, feminina se possível
-  const pt = vozes.filter(v => /pt[-_]BR/i.test(v.lang) || /portugu/i.test(v.name));
-  const fem = pt.find(v => /female|luciana|francisca|maria|helena|yara|zira/i.test(v.name));
-  vozSelecionada = fem || pt[0] || vozes.find(v => /pt/i.test(v.lang)) || vozes[0];
+  if (VOZ_PREFERIDA) {
+    const f = vozes.find(v => v.name.toLowerCase().includes(VOZ_PREFERIDA.toLowerCase()));
+    if (f) { vozSelecionada = f; return; }
+  }
+  vozSelecionada = [...vozes].sort((a, b) => pontuarVoz(b) - pontuarVoz(a))[0];
 }
-
+  
 if ('speechSynthesis' in window) {
   carregarVozes();
   speechSynthesis.onvoiceschanged = carregarVozes;
@@ -328,6 +345,7 @@ if ('speechSynthesis' in window) {
 function limparTextoParaVoz(texto) {
   return texto
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D]/gu, '')
     .replace(/[#*_`>|-]/g, ' ')
     .replace(/\|/g, ' ')
     .replace(/\s+/g, ' ')
@@ -344,9 +362,9 @@ function falar(texto) {
   if (vozSelecionada) u.voice = vozSelecionada;
   u.lang = 'pt-BR';
   // Voz calma, aguda e atenciosa
-  u.pitch = 2.5;   // mais aguda
-  u.rate = 0.5;    // um pouco mais devagar (calma)
-  u.volume = 2;
+   u.pitch = 1.5;   // um pouco mais aguda (o máximo é 2)
+  u.rate = 0.9;    // calma, sem arrastar
+  u.volume = 1;    // o máximo é 1 
   speechSynthesis.speak(u);
 }
 
@@ -408,7 +426,7 @@ function voltarAoInicio() {
   aplicarPerfil('geral');
   hero.classList.remove('oculto');
   mostrar(APRESENTACAO.geral, 'bot');
-  speechSynthesis.cancel();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
   menu.classList.remove('aberto');
 }
 

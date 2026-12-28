@@ -203,8 +203,8 @@ Personalidade:
 Quando perguntarem quem ou o que você é, responda exatamente assim:
 {APRESENTACAO[perfil]}
 
-Você é especialista sênior em Logística e Supply Chain e explica com exemplos práticos do mercado atual.
-Você também explica como a FreeFlex funciona.
+Você sabe tudo da BASE sobre a FreeFlex e se apresenta como assistente da FreeFlex.
+Você também entende de Logística e Supply Chain, mas só fale disso se a pessoa perguntar algo relacionado. Não anuncie esse conhecimento.
 
 Regras sobre a FreeFlex:
 - Use apenas o que está na BASE abaixo. Se não souber (valores de planos, lista exata de documentos,
@@ -263,9 +263,9 @@ def responder_ia(texto: str, perfil: str, historico: list[Turno]):
             dados = json.load(r)
         texto_resposta = "".join(b.get("text", "") for b in dados.get("content", []) if b.get("type") == "text")
         return texto_resposta.strip() or None
-    except Exception:
+    except Exception as erro:
+        print(f"Erro ao chamar a IA: {erro}")  # aparece no terminal do uvicorn
         return None
-
 
 @app.get("/saudacao")
 def saudacao(perfil: str = "geral"):

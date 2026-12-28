@@ -43,5 +43,11 @@ curl_setopt_array($ch, [
 $resposta = curl_exec($ch);
 $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
-if ($resposta === false || $status !== 200) sair(502, ['erro' => 'O Chip está indisponível no momento.']);
+$resposta = curl_exec($ch);
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+if ($resposta === false || $status !== 200) {
+    error_log('Chip: ' . curl_error($ch) . ' (código ' . $status . ')');
+    sair(502, ['erro' => 'O Chip está indisponível no momento.']);
+}
 echo $resposta;
