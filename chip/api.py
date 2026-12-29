@@ -37,3 +37,12 @@ def conversar(p: chatbot.Pergunta, request: Request):
 def widget():
     return FileResponse(Path(__file__).with_name("chip-widget.js"),
                         media_type="application/javascript")
+
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/img", StaticFiles(directory=Path(__file__).with_name("img")), name="img")
+
+
+@app.get("/")
+def pagina():
+    return FileResponse(Path(__file__).with_name("index.html"))

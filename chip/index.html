@@ -484,10 +484,10 @@ async function enviar(mensagem) {
   espera.querySelector('.bolha').innerHTML = '<div class="digitando"><i></i><i></i><i></i></div>';
   let resposta = '';
   try {
-    const r = await fetch('http://localhost:8000/api/chat', {
+       const r = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mensagem, perfil, historico: historico.slice(-6).map(t => ({ papel: t.papel, texto: t.texto.slice(0, 1500) })) }),
+           body: JSON.stringify({ mensagem, perfil, historico: historico.slice(-6).map(t => ({ papel: t.papel, texto: t.texto.slice(0, 1500) })) }),
     });
     const d = await r.json();
     resposta = d.resposta || d.erro || 'Tive um problema. Tente de novo.';
